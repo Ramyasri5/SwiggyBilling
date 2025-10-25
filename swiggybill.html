@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<style>
+	.order-card{
+	  max-width: 500px;
+	  margin: auto;
+	  border: 1px solid grey;
+	  border-radius:12px;
+      padding:15px;
+      border-radius: 10px;
+	}
+		
+</style>
+</head>
+<body>
+<div class="container" >
+
+	<div class="order-card shadow-sm">
+		<!--header with image and title--->
+		
+		<div class="text-center">
+			<img src="../images/kfc.jpg" class="img-fluid" style="width:200px"></img>
+			<h4 class="mt-1">KFC</h4>
+			<small class="text-muted">Mehdipatnam</small>
+			<hr>
+		</div>
+	
+		<!-------Item name----->
+		<h4 class="mb-1">Korean & Thai Roll Chicken Meal</h4>
+	
+		<!---Quantity & price---->
+		<div class="d-flex justify-content-center align-items-center m-2" id="bt">
+			<!---plus button--->
+			<button id="incr" class="btn btn-outline-secondary mr-1">+</button>
+			
+			<!---quantity button--->
+			<input type="text" id="quantity" value="0" readonly class="form-control mr-1" style="width: 35px;" />
+			
+			<!----minus button---->
+			<button id="decr"class="btn btn-outline-secondary ml-1">-</button>
+			
+			<!----price display---->
+			<span class="ml-auto" id="sprice"><strong>&#8377;0</strong></span>
+		</div>
+	
+		<!----suggestions box----->
+		<div class=" bg-light text-muted text-center p-3 mb-2">Any Suggestions ?we will pass it on...</div>
+	
+		<!----checkbox---->
+		<!----<div class="border">
+			<div class="form-check m-2">
+				<input  class="form-check-input" type="checkbox" id="hi" />
+				<label  class="form-check-label " id="hi">Opt in for No-contact Delivery</label>
+				<br>
+				<small class="text-muted"> 
+				Unwell or avoiding contact? Partner will leave order at your door.
+				</small>
+			</div>
+		</div>-->
+		<hr>
+	
+		<!-----Bill details--->
+		<h6>Bill details</h6>
+		<div class="d-flex justify-content-between">
+			<span>Item Total</span> 
+			<output id="tot">&#8377;0</output>
+		</div>
+		<div class="d-flex justify-content-between">
+			<span>Delivery Fee</span>
+			<output id="del">&#8377;0</output>
+			</div>
+		<div class="d-flex justify-content-between">
+			<span>GST </span>
+			<output id="gst">&#8377;0</output>
+		</div>
+		<hr>
+		<div class="d-flex justify-content-between">
+			<strong>To Pay</strong>
+			<output id="pay"><strong>&#8377;0</strong></output>
+		</div>
+		<input type="submit" class="btn btn-success btn-block mt-2" value="order please">
+	</div>
+</div>	
+	<script>
+		const q=document.getElementById("quantity");
+		 
+		 //decrement logic
+		 document.querySelector("#decr").onclick=function()
+		 {
+			if(q.value>0)
+			q.value--;
+			
+			compute();
+		 }
+		 
+		 //increment logic
+		 document.querySelector("#incr").onclick=function()
+		 {
+			q.value++;
+			compute();
+		 }
+			
+			function compute()
+			{
+				let IT,DF,GS,TP,SP,UP=200;
+				IT=UP*q.value;
+				DF=99;
+				GS=IT*5/100;
+				TP=IT+DF+GS;
+				SP=IT;
+				
+				
+				document.querySelector("#tot").innerHTML=`&#8377;${IT}`;
+				document.querySelector("#del").innerHTML=`&#8377;${DF}`;
+				document.querySelector("#gst").innerHTML=`&#8377;${GS}`;
+				document.querySelector("#pay").innerHTML=`&#8377;${TP}`;
+				document.querySelector("#sprice").innerHTML=`&#8377;${SP}`;
+			}
+		
+	</script>
+</body>
+</html> 
